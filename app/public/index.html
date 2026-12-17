@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabLend</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <strong>LabLend</strong>
+    <div id="session" hidden>
+      <span id="who"></span>
+      <button type="button" id="logout" class="quiet">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="login-view" aria-labelledby="login-title" hidden>
+      <h1 id="login-title">Log in</h1>
+      <form id="login-form" novalidate>
+        <label>Username <input name="username" autocomplete="username"></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password"></label>
+        <button>Log in</button>
+      </form>
+    </section>
+
+    <div id="app-view" hidden>
+      <h1>Equipment</h1>
+      <label class="search">Search equipment <input id="search" type="search"></label>
+      <table aria-label="Equipment">
+        <thead><tr><th>Name</th><th>Available</th><th><span class="sr">Action</span></th></tr></thead>
+        <tbody id="equipment"></tbody>
+      </table>
+      <p id="no-equipment" hidden>No equipment matches your search.</p>
+
+      <h2 id="loans-title">My loans</h2>
+      <table aria-labelledby="loans-title">
+        <thead><tr><th>Equipment</th><th>Borrower</th><th>Qty</th><th>Days</th><th>Status</th><th><span class="sr">Action</span></th></tr></thead>
+        <tbody id="loans"></tbody>
+      </table>
+      <p id="no-loans" hidden>No loans yet.</p>
+    </div>
+
+    <p id="message" role="status"></p>
+    <p id="error" role="alert"></p>
+  </main>
+
+  <dialog id="borrow-dialog" aria-labelledby="borrow-title">
+    <h2 id="borrow-title"></h2>
+    <form id="borrow-form" novalidate>
+      <label>Quantity (1–5) <input name="quantity" type="number" value="1"></label>
+      <label>Days (1–14) <input name="days" type="number" value="7"></label>
+      <p id="borrow-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancel" class="quiet">Cancel</button>
+        <button>Send request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

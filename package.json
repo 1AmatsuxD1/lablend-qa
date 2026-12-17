@@ -1,0 +1,26 @@
+{
+  "name": "lablend-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated UI, API and database tests for a lab equipment lending app",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node app/server.js",
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=ui",
+    "test:headed": "playwright test --project=ui --headed --workers=1",
+    "test:postman": "node scripts/run-postman.js",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.0.0",
+    "newman": "^6.2.1",
+    "typescript": "^5.9.0"
+  }
+}
